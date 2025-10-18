@@ -1,0 +1,16 @@
+# CMake
+build/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+
+# Binaries
+*.exe
+*.out
+*.so
+*.dll
+uds_flash_demo
+
+# Other
+.DS_Store

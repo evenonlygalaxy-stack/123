@@ -1,0 +1,33 @@
+{
+  "ecu_info": {
+    "name": "Engine_ECU",
+    "can_id": "0x7E0",
+    "response_id": "0x7E8"
+  },
+  "flash_config": {
+    "firmware_file": "data/firmware.bin",
+    "memory_address": "0x00020000",
+    "memory_size": "0x00040000",
+    "block_size": 256
+  },
+  "uds_services": {
+    "diagnostic_session": {
+      "service_id": "0x10",
+      "extended_session": "0x03"
+    },
+    "security_access": {
+      "service_id": "0x27",
+      "level": "0x01",
+      "seed_key_algorithm": "simple_xor"
+    },
+    "routine_control": {
+      "erase_routine_id": "0xFF00",
+      "checksum_routine_id": "0xFF01"
+    }
+  },
+  "timing": {
+    "p2_timeout_ms": 50,
+    "p2_star_timeout_ms": 5000,
+    "s3_timeout_ms": 5000
+  }
+}

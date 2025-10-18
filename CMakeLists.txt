@@ -1,0 +1,34 @@
+cmake_minimum_required(VERSION 3.10)
+project(UDS_Flash_Demo CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# Include path for nlohmann/json
+include_directories(vendor)
+
+# Source files
+set(SOURCES
+    src/main.cpp
+    src/uds_client.cpp
+    src/can_interface.cpp
+    src/flash_manager.cpp
+    src/config_parser.cpp
+)
+
+# Header files
+set(HEADERS
+    src/uds_client.h
+    src/can_interface.h
+    src/flash_manager.h
+    src/config_parser.h
+)
+
+# Executable
+add_executable(uds_flash_demo ${SOURCES} ${HEADERS})
+
+# Link libraries (if any)
+# target_link_libraries(uds_flash_demo ...)
+
+# Optional: Add compiler flags
+# target_compile_options(uds_flash_demo PRIVATE -Wall -Wextra)
