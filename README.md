@@ -11,19 +11,26 @@ This project is a C++ demo for performing an ECU firmware update (flashing) usin
 - ✅ **Progress Bar**: Displays a real-time progress bar for the firmware data transfer.
 - ✅ **Cross-Platform**: Uses CMake for building, allowing it to be compiled on various operating systems.
 - ✅ **Header-Only JSON**: Leverages the `nlohmann/json` library for easy JSON parsing.
+- ✅ **NEV Three Electric Systems**: Integrated simulation of Battery, Motor, and Control systems for new energy vehicles (新能源汽车三电系统).
 
 ## Project Structure
 
 ```
 project/
 ├── config/
-│   └── flash_config.json          # Upgrade configuration file
+│   ├── flash_config.json          # UDS upgrade configuration
+│   └── nev_config.json            # NEV三电系统配置
 ├── src/
+│   ├── battery_system.h/cpp       # 电池管理系统 (BMS) 模块
+│   ├── motor_system.h/cpp         # 电机控制系统模块
+│   ├── control_system.h/cpp       # 电控系统/整车控制器 (VCU)
+│   ├── nev_system_manager.h/cpp   # 三电系统协调管理器
+│   ├── nev_demo.cpp               # 新能源汽车三电演示入口
 │   ├── uds_client.h/cpp           # UDS client implementation
-│   ├── can_interface.h/cpp        # CAN communication interface (with simulation mode)
+│   ├── can_interface.h/cpp        # CAN communication interface (simulation)
 │   ├── flash_manager.h/cpp        # Flashing process manager
 │   ├── config_parser.h/cpp        # JSON configuration parser
-│   └── main.cpp                   # Test Demo entry point
+│   └── main.cpp                   # UDS flashing demo入口
 ├── data/
 │   └── firmware.bin               # Sample firmware file
 ├── vendor/
@@ -57,19 +64,39 @@ project/
    ```
    On Windows with Visual Studio, you would use `cmake --build .` instead of `make`.
 
-### Running the Demo
+### Running the Demos
 
-After a successful build, an executable named `uds_flash_demo` will be created in the `build` directory. Run it from the project's root directory:
+After a successful build, two executables will be created in the `build` directory:
+
+#### 1. UDS Flashing Demo
+
+Run the UDS flash demo from the project's root directory:
 
 ```bash
 ./build/uds_flash_demo
 ```
 
-You can also specify a different configuration file as a command-line argument:
+You can also specify a different configuration file:
 
 ```bash
 ./build/uds_flash_demo path/to/your_config.json
 ```
+
+#### 2. NEV Three Electric Systems Demo (新能源汽车三电系统演示)
+
+Run the NEV three electric systems demo:
+
+```bash
+./build/nev_demo
+```
+
+You can specify a configuration file:
+
+```bash
+./build/nev_demo config/nev_config.json
+```
+
+The demo simulates a driving scenario with the three core electric systems (Battery, Motor, Control) coordinating together.
 
 ## Configuration File (`flash_config.json`)
 
@@ -81,6 +108,16 @@ The JSON configuration file is central to this demo. It defines how the flashing
 - `timing`: UDS timing parameters.
 
 See `config/flash_config.json` for a detailed example.
+
+## NEV Configuration File (`nev_config.json`)
+
+The NEV demo reads parameters for each of the three electric subsystems:
+
+- `battery`: Cell count, voltage/temperature limits, nominal capacity, auxiliary loads.
+- `motor`: Motor type (PMSM/ACIM/BLDC), maximum speed/torque/power, DC bus voltage.
+- `control`: Drive mode limits, torque/power caps, auxiliary power consumption.
+
+Adjust these values in `config/nev_config.json` to experiment with different vehicle behaviours.
 
 ## UDS Flashing Process
 
