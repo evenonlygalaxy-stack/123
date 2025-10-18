@@ -10,7 +10,11 @@ Makefile
 *.out
 *.so
 *.dll
+*.a
 uds_flash_demo
+nev_demo
 
 # Other
 .DS_Store
+*.swp
+*~

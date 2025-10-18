@@ -24,8 +24,30 @@ set(HEADERS
     src/config_parser.h
 )
 
+# NEV Three Electric Systems source files
+set(NEV_SOURCES
+    src/nev_demo.cpp
+    src/battery_system.cpp
+    src/motor_system.cpp
+    src/control_system.cpp
+    src/nev_system_manager.cpp
+    src/config_parser.cpp
+)
+
+# NEV Three Electric Systems header files
+set(NEV_HEADERS
+    src/battery_system.h
+    src/motor_system.h
+    src/control_system.h
+    src/nev_system_manager.h
+    src/config_parser.h
+)
+
 # Executable
 add_executable(uds_flash_demo ${SOURCES} ${HEADERS})
+
+# NEV Three Electric Systems Executable
+add_executable(nev_demo ${NEV_SOURCES} ${NEV_HEADERS})
 
 # Link libraries (if any)
 # target_link_libraries(uds_flash_demo ...)

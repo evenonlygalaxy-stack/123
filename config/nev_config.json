@@ -1,0 +1,25 @@
+{
+  "battery": {
+    "cell_count": 96,
+    "max_voltage": 4.2,
+    "min_voltage": 2.8,
+    "max_temperature": 60,
+    "nominal_capacity": 75,
+    "nominal_cell_voltage": 3.7,
+    "auxiliary_load": 0.5
+  },
+  "motor": {
+    "type": "PMSM",
+    "max_speed": 18000,
+    "max_torque": 600,
+    "max_power": 150,
+    "max_temperature": 120,
+    "dc_bus_voltage": 360
+  },
+  "control": {
+    "max_vehicle_speed": 200,
+    "torque_limit": 500,
+    "power_limit": 120,
+    "auxiliary_power": 2.0
+  }
+}
